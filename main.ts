@@ -103,7 +103,9 @@ function onBatch(state: BarsState, batch: Batch, dip: DipState) {
   if (dip.cooldown > 0) dip.cooldown -= 1;
 
   // Holding: watch the exit. The peak is the highest close since entry,
-  // and the take profit is measured from the entry close.
+  // and the take profit is measured from the entry close. Both comparisons
+  // are cross-multiplied by 10000 so they stay exact integers: no floats,
+  // no division, no rounding surprises at the trigger.
   if (held && dip.entryClose !== null && !dip.pendingSell) {
     if (dip.peakClose === null || close > dip.peakClose) dip.peakClose = close;
     const peak = dip.peakClose;
